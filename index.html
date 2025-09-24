@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Task Manager</title>
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<header class="app-header" role="banner">
+		<h1>Task Management</h1>
+	</header>
+
+	<main id="app" class="app" role="main">
+		<section class="add-task" aria-labelledby="add-task-heading">
+			<h2 id="add-task-heading">Add a new task</h2>
+			<form id="task-form" class="task-form" autocomplete="off">
+				<div class="form-row">
+					<label for="task-title">Task</label>
+					<input id="task-title" name="title" type="text" placeholder="e.g., Prepare project brief" required />
+				</div>
+
+				<div class="form-row">
+					<label for="task-due">Due date</label>
+					<input id="task-due" name="dueDate" type="date" required />
+				</div>
+
+				<div class="form-row">
+					<button id="add-task-btn" type="submit">Add Task</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="filters" aria-labelledby="filters-heading">
+			<h2 id="filters-heading">Find tasks</h2>
+			<form id="filters-form" class="filters-form" autocomplete="off">
+				<div class="filter-row">
+					<label for="filter-search">Search by name</label>
+					<div class="search-input">
+						<input id="filter-search" type="text" placeholder="Type to search..." />
+						<button id="filter-search-btn" type="button" aria-label="Search">🔍</button>
+					</div>
+				</div>
+				<div class="filter-row">
+					<label for="filter-status">Status</label>
+					<select id="filter-status">
+						<option value="default">Default (hide completed)</option>
+						<option value="all">All</option>
+						<option value="pending" selected>Not completed</option>
+						<option value="completed">Completed</option>
+					</select>
+				</div>
+				<div class="filter-row">
+					<label for="filter-from">Due from</label>
+					<input id="filter-from" type="date" />
+				</div>
+				<div class="filter-row">
+					<label for="filter-to">Due to</label>
+					<input id="filter-to" type="date" />
+				</div>
+				<div class="filter-row">
+					<button id="filters-clear" type="button">Clear</button>
+				</div>
+			</form>
+			<p class="filters-note">Completed tasks are hidden by default. Use Status or Search to reveal them.</p>
+		</section>
+
+		<section class="task-list" aria-labelledby="task-list-heading">
+			<h2 id="task-list-heading">Your tasks</h2>
+			<ul id="tasks" class="tasks" aria-live="polite">
+				<!-- Example task item to illustrate structure -->
+				<li class="task" data-status="pending">
+					<div class="task-main">
+						<div class="task-header">
+							<input type="checkbox" class="complete-checkbox" aria-label="Toggle completed" />
+							<span class="task-title">Sample task: Draft meeting agenda</span>
+						</div>
+						<time class="task-due" datetime="2025-09-30">Due: Sep 30, 2025</time>
+						<span class="task-status">Status: Not completed</span>
+					</div>
+					<div class="task-actions">
+						<button type="button" class="edit-btn" aria-label="Edit task">Edit</button>
+						<button type="button" class="delete-btn" aria-label="Delete task">Delete</button>
+					</div>
+				</li>
+			</ul>
+		</section>
+	</main>
+
+	<script src="./app.js" defer></script>
+</body>
+</html>
